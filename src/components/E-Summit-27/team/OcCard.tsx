@@ -29,7 +29,7 @@ export default function OcCard({ member }: { member: Member }) {
         setMounted(false);
         setReady(false);
       }
-    }, "100px");
+    }, "600px");
   }, []);
   return (
     <article ref={host} className="e27-lanyard-card e27-glass">
@@ -41,7 +41,7 @@ export default function OcCard({ member }: { member: Member }) {
           backImage={asset("esummit27-wordmark.webp")} imageFit="cover" cardColor="#170728"
           strapColor="#6211bf" strapImage={asset("esummit27-wordmark.webp")}
           metal="silver" finish="matte" size={0.68} strapLength={0.35}
-          breeze={0} damping={0.65} accessibleName={`${member.name} coordinator badge`}
+          breeze={0} damping={0.65} intro={false} accessibleName={`${member.name} coordinator badge`}
           onReady={onReady} onError={onError} />}
       </div>
       <div className="px-6 pb-8 text-center">
