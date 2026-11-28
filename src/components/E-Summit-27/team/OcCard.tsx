@@ -1,6 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
+import { preload } from "react-dom";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { observeMotionActivity } from "../motionActivity";
 import { cldThumb } from "@/context/E-Summit-27/TeamData";
@@ -10,10 +11,12 @@ import { FaLinkedinIn } from "react-icons/fa";
 import TeamPhoto from "./TeamPhoto";
 import type { Member } from "@/context/E-Summit-27/TeamData";
 
+const wordmark = asset("esummit27-wordmark.webp");
 const Lanyard = dynamic(() => import("./Lanyard"), { ssr: false });
 
 /** Accessible coordinator information accompanies the draggable 3D badge. */
 export default function OcCard({ member }: { member: Member }) {
+  preload(wordmark, { as: "image", crossOrigin: "anonymous" });
   const host = useRef<HTMLElement>(null);
   const [mounted, setMounted] = useState(false);
   const [ready, setReady] = useState(false);
@@ -35,11 +38,12 @@ export default function OcCard({ member }: { member: Member }) {
     <article ref={host} className="e27-lanyard-card e27-glass">
       <div className="e27-lanyard-stage" data-ready={ready}>
         {!ready && <div className="e27-lanyard-fallback">
+          <span className="e27-lanyard-strap" aria-hidden="true">E-SUMMIT ’27</span>
           <TeamPhoto src={member.image} name={member.name} width={960} />
         </div>}
         {mounted && !failed && <Lanyard frontImage={cldThumb(member.image, 960)}
-          backImage={asset("esummit27-wordmark.webp")} imageFit="cover" cardColor="#170728"
-          strapColor="#6211bf" strapImage={asset("esummit27-wordmark.webp")}
+          backImage={wordmark} imageFit="cover" cardColor="#170728"
+          strapColor="#6211bf" strapImage={wordmark}
           metal="silver" finish="matte" size={0.68} strapLength={0.35}
           breeze={0} damping={0.65} intro={false} accessibleName={`${member.name} coordinator badge`}
           onReady={onReady} onError={onError} />}
