@@ -10,24 +10,111 @@ export type Department = { id: string; label: string; keywords: string[] };
 export type DepartmentGroup = { id: string; label: string; members: Member[] };
 
 export const DEPARTMENTS: Department[] = [
-  { id: "competitions", label: "Competitions", keywords: ["Competitions"] },
   {
-    id: "events-content",
-    label: "Events, Content & Literary",
-    keywords: ["Event Management", "Content and Anchoring", "Literary"],
+    "id": "literary",
+    "label": "Literary",
+    "keywords": [
+      "Literary Head"
+    ]
   },
-  { id: "design-media", label: "Design & Media", keywords: ["Design", "Media and Coverage"] },
-  { id: "publicity", label: "Publicity", keywords: ["Publicity"] },
-  { id: "sponsorship", label: "Sponsorship & Outreach", keywords: ["Sponsorship", "Outreach"] },
-  { id: "startup-expo", label: "Startup Expo & Investors Arena", keywords: ["Startup Expo"] },
-  { id: "workshops", label: "Workshops & Hackathons", keywords: ["Workshops"] },
-  { id: "talks-pronite", label: "Talks & Pronite", keywords: ["Talks", "Pronite"] },
   {
-    id: "hospitality",
-    label: "Hospitality, Logistics & Security",
-    keywords: ["Hospitality", "Logistics", "Security"],
+    "id": "content-and-anchoring",
+    "label": "Content and Anchoring",
+    "keywords": [
+      "Content and Anchoring Head"
+    ]
   },
-  { id: "intern-fair", label: "Intern Fair & Creators Conclave", keywords: ["Intern Fair"] },
+  {
+    "id": "graphic-design",
+    "label": "Graphic Design",
+    "keywords": [
+      "Graphic Design Head"
+    ]
+  },
+  {
+    "id": "logistics",
+    "label": "Logistics",
+    "keywords": [
+      "Logistics Head"
+    ]
+  },
+  {
+    "id": "event-management",
+    "label": "Event Management",
+    "keywords": [
+      "Event Management Head"
+    ]
+  },
+  {
+    "id": "publicity",
+    "label": "Publicity",
+    "keywords": [
+      "Publicity Head"
+    ]
+  },
+  {
+    "id": "hospitality",
+    "label": "Hospitality",
+    "keywords": [
+      "Hospitality Head"
+    ]
+  },
+  {
+    "id": "sponsorship",
+    "label": "Sponsorship",
+    "keywords": [
+      "Sponsorship Head"
+    ]
+  },
+  {
+    "id": "workshop-hackathon",
+    "label": "Workshop & Hackathon",
+    "keywords": [
+      "Workshop & Hackathon Head"
+    ]
+  },
+  {
+    "id": "media-coverage",
+    "label": "Media & Coverage",
+    "keywords": [
+      "Media & Coverage Head"
+    ]
+  },
+  {
+    "id": "pronite",
+    "label": "Pronite",
+    "keywords": [
+      "Pronite Head"
+    ]
+  },
+  {
+    "id": "startup-expo-investors-arena",
+    "label": "Startup Expo & Investors Arena",
+    "keywords": [
+      "Startup Expo & Investors Arena Head"
+    ]
+  },
+  {
+    "id": "intern-job-fair",
+    "label": "Intern & Job Fair",
+    "keywords": [
+      "Intern & Job Fair Head"
+    ]
+  },
+  {
+    "id": "web-development",
+    "label": "Web Development",
+    "keywords": [
+      "Web Development Head"
+    ]
+  },
+  {
+    "id": "security",
+    "label": "Security",
+    "keywords": [
+      "Security Head"
+    ]
+  }
 ];
 
 const MORE: Department = { id: "more", label: "More Heads", keywords: [] };

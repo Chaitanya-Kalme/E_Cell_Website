@@ -1,8 +1,8 @@
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import Reveal from "../Reveal";
 import SplitHeading from "../SplitHeading";
-import EventConstellation from "./EventConstellation";
+import EventCard27 from "./EventCard27";
 import { highlightedEvents } from "@/context/E-Summit-27/homeData";
 import { BASE } from "@/context/E-Summit-27/constants";
 
@@ -20,6 +20,7 @@ export default function HighlightedEvents() {
             <SplitHeading id="e27-events-title" className="e27-heading text-4xl sm:text-6xl">
               Highlighted <span className="text-white">events</span>
             </SplitHeading>
+            <p className="mt-4 text-sm text-emerald-200">All events are free for everyone.</p>
           </div>
           <Link href={`${BASE}/events`} className="e27-btn e27-btn-ghost">
             View all events <ArrowRight size={16} aria-hidden="true" />
@@ -30,27 +31,7 @@ export default function HighlightedEvents() {
           {highlightedEvents.map((ev, i) => (
             <li key={ev.title}>
               <Reveal delay={(i % 3) * 0.07} className="h-full">
-                <Link
-                  href={`${BASE}${ev.href}`}
-                  className="e27-card e27-event-card group"
-                >
-                  <div className="flex items-center justify-between">
-                    <span className="e27-event-category">
-                      {ev.tag}
-                    </span>
-                    <EventConstellation category={ev.tag} />
-                  </div>
-                  <h3>{ev.title}</h3>
-                  <p>{ev.description}</p>
-                  <span className="e27-event-link">
-                    Learn more
-                    <ArrowUpRight
-                      size={16}
-                      aria-hidden="true"
-                      className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-                    />
-                  </span>
-                </Link>
+                <EventCard27 event={ev} />
               </Reveal>
             </li>
           ))}

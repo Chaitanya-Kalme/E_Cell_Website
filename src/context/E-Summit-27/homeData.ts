@@ -48,98 +48,204 @@ export const ABOUT_CARDS: AboutCard[] = [
 
 export type Speaker = { name: string; position: string; imageSrc: string };
 
-/**
- * Cloudinary photos are asked for at 240px wide (auto format/quality) instead of the
- * full-size original — the cards only show them at ~112px, so this is much lighter.
- */
-const cld = (path: string) =>
-  `https://res.cloudinary.com/doxe1rjaj/image/upload/w_240,q_auto,f_auto/${path}`;
-
-// imageSrc: a file inside public/E-Summit-27/ (e.g. "speakers/ashneer.webp"), a full https URL, or "" (shows initials).
+// Previous speaker roster from the E-Summit 27 brochure (pages 7–8).
 export const SPEAKERS: Speaker[] = [
   {
-    name: "Ashneer Grover",
-    position: "Entrepreneur and former managing director of BharatPe",
-    imageSrc: "speakers/ashneer.webp", // add this file to public/E-Summit-27/speakers/
+    "name": "Praveer Sinha",
+    "position": "CEO & MD of Tata Power",
+    "imageSrc": "edition27/speakers/praveer-sinha.webp"
   },
   {
-    name: "Lt. Gen. S S Mahal",
-    position: "Lieutenant General",
-    imageSrc: cld("v1762323100/SS_Mahal_bq5qw5_nre3jd.jpg"),
+    "name": "Prateek Kishore",
+    "position": "Former Director, Planning & Coordination, DRDO, Delhi",
+    "imageSrc": "edition27/speakers/prateek-kishore.webp"
   },
   {
-    name: "Dr. Munish Jindal",
-    position: "Founder and CEO of HoverRobotix",
-    imageSrc: cld("v1762323099/Dr.-Munish-Jindal_zi10kq_kckex5.png"),
+    "name": "Utpal Chakraborty",
+    "position": "AI & Quantum Director, Gartner Ambassador-AI; CTO, IntellAI Neotech",
+    "imageSrc": "edition27/speakers/utpal-chakraborty.webp"
   },
   {
-    name: "Akshay Singh",
-    position: "Founder and CEO of Evigway Technologies",
-    imageSrc: cld("v1762323098/akshay_singh_evigway_soozbq_mcjbn2.jpg"),
+    "name": "Ashneer Grover",
+    "position": "Former Co-Founder & Managing Director, BharatPe",
+    "imageSrc": "edition27/speakers/ashneer-grover.webp"
   },
   {
-    name: "Saakshar Duggal",
-    position: "Author and Advocate",
-    imageSrc: cld("v1762323099/Saakshar_Duggal_ilelho_anucbh.jpg"),
+    "name": "Suresh Prabhu",
+    "position": "Former Minister of Railways of India",
+    "imageSrc": "edition27/speakers/suresh-prabhu.webp"
   },
   {
-    name: "Sonali Sharma",
-    position: "Author and Story Teller",
-    imageSrc: cld("v1762323099/sonali_sharma_story_teller_qubspc_hc0h8a.jpg"),
+    "name": "Rajagopala Chidambaram",
+    "position": "Former Director, BAARC",
+    "imageSrc": "edition27/speakers/rajagopala-chidambaram.webp"
   },
   {
-    name: "Purvi Roy",
-    position: "Co-founder and CEO of Arista Vault",
-    imageSrc: cld("v1762323099/purvi_roy_arista_vault_zfgmut_pejmaa.jpg"),
+    "name": "Shankar Venugopal",
+    "position": "Vice President, Mahindra",
+    "imageSrc": "edition27/speakers/shankar-venugopal.webp"
   },
   {
-    name: "Bharulata Kamble",
-    position: "CEO And Founder of Multi Speciality Hospital",
-    imageSrc: cld("v1762323098/bharulata_kamble_nbvjp4_dirgc3.jpg"),
+    "name": "Harinder Sikka",
+    "position": "Group Director, Strategic Business, Piramal Enterprises Ltd.",
+    "imageSrc": "edition27/speakers/harinder-sikka.webp"
   },
+  {
+    "name": "Dr. Navakanta Bhat",
+    "position": "Chairperson, Nanotech Dept., IISc",
+    "imageSrc": "edition27/speakers/dr-navakanta-bhat.webp"
+  },
+  {
+    "name": "Rakesh Malhotra",
+    "position": "Founder, Livguard, Livpure, Lectrix, Mooving, SAR Group",
+    "imageSrc": "edition27/speakers/rakesh-malhotra.webp"
+  },
+  {
+    "name": "Dr. K. Radhakrishnan",
+    "position": "Former Chairman, ISRO",
+    "imageSrc": "edition27/speakers/dr-k-radhakrishnan.webp"
+  }
 ];
 
-export type HighlightedEvent = { title: string; tag: string; description: string; href: string };
+export type HighlightedEvent = { id: string; title: string; tag: string; category: string; description: string; image: string; registrationUrl: string };
 
-// TODO: replace these placeholders with the real 2027 events (title, tag, description, href).
-// href is a path relative to BASE, e.g. "/events/startup-sprint".
+// Add the official 2027 registration URL for each event below. Empty URLs are not clickable.
 export const highlightedEvents: HighlightedEvent[] = [
   {
-    title: "Startup Sprint",
-    tag: "Flagship",
-    description: "A high-intensity startup contest where teams build, validate and pitch an idea against the clock.",
-    href: "/events/startup-sprint",
+    "id": "startup-sprint",
+    "title": "Startup Sprint",
+    "tag": "Flagship",
+    "category": "Competition",
+    "description": "Present an innovative business plan and compete on originality, feasibility and business viability.",
+    "image": "edition27/events/startup-sprint.webp",
+    "registrationUrl": ""
   },
   {
-    title: "Pitch Arena",
-    tag: "Pitching",
-    description: "Pitch your venture to investors and industry experts for feedback, mentorship and prizes.",
-    href: "/events/pitch-arena",
+    "id": "pitch-120",
+    "title": "Pitch 120",
+    "tag": "Pitching",
+    "category": "Competition",
+    "description": "A time-limited startup ideation and pitching challenge testing problem identification, solution quality and presentation skills.",
+    "image": "edition27/events/pitch-120.webp",
+    "registrationUrl": ""
   },
   {
-    title: "Hackathon",
-    tag: "Build",
-    description: "Solve real-world problems with code and design in an overnight build marathon.",
-    href: "/events/hackathon",
+    "id": "gtm-war",
+    "title": "GTM War (Go-to-Market Strategy Challenge)",
+    "tag": "Learn",
+    "category": "Competition",
+    "description": "Develop a market-entry strategy by analysing customers, competitors and distribution channels.",
+    "image": "edition27/events/gtm-war.webp",
+    "registrationUrl": ""
   },
   {
-    title: "Keynote Talks",
-    tag: "Talks",
-    description: "Founders, leaders and changemakers share the stories behind what they built.",
-    href: "/events/keynotes",
+    "id": "startup-expo",
+    "title": "Startup Expo",
+    "tag": "Showcase",
+    "category": "Showcase",
+    "description": "Showcase startup products and services and interact with students, mentors and investors.",
+    "image": "edition27/events/startup-expo.webp",
+    "registrationUrl": ""
   },
   {
-    title: "Workshops",
-    tag: "Learn",
-    description: "Hands-on sessions on business planning, product, funding and growth.",
-    href: "/events/workshops",
+    "id": "hackathon",
+    "title": "Hackathon",
+    "tag": "Build",
+    "category": "Competition",
+    "description": "Collaborate to solve real-world problems within a stipulated timeline.",
+    "image": "edition27/events/hackathon.webp",
+    "registrationUrl": ""
   },
   {
-    title: "Startup Expo",
-    tag: "Showcase",
-    description: "Discover early-stage startups showcasing products to students, investors and press.",
-    href: "/events/expo",
+    "id": "investors-arena",
+    "title": "Investors Arena",
+    "tag": "Pitching",
+    "category": "Networking",
+    "description": "Present ideas to experienced investors and technical experts and receive feedback on business models and scalability.",
+    "image": "edition27/events/investors-arena.webp",
+    "registrationUrl": ""
   },
+  {
+    "id": "job-internship-fair",
+    "title": "Job & Internship Fair",
+    "tag": "Showcase",
+    "category": "Career",
+    "description": "Explore technical, management and creative career opportunities with startups and other companies.",
+    "image": "edition27/events/job-internship-fair.webp",
+    "registrationUrl": ""
+  },
+  {
+    "id": "ipl-auction",
+    "title": "IPL Auction",
+    "tag": "Flagship",
+    "category": "Competition",
+    "description": "Act as a franchise owner, bid strategically, defend team decisions in media Q&A and handle simulated crises.",
+    "image": "edition27/events/ipl-auction.webp",
+    "registrationUrl": ""
+  },
+  {
+    "id": "brand-remix",
+    "title": "Brand Remix Challenge",
+    "tag": "Learn",
+    "category": "Competition",
+    "description": "Blend two existing brands to create a new product and adapt its identity, positioning and offerings for a fresh audience.",
+    "image": "edition27/events/brand-remix.webp",
+    "registrationUrl": ""
+  },
+  {
+    "id": "creators-conclave",
+    "title": "Creators Conclave",
+    "tag": "Talks",
+    "category": "Talk",
+    "description": "Connect with creators and experts across disciplines to exchange ideas and experiences.",
+    "image": "edition27/events/creators-conclave.webp",
+    "registrationUrl": ""
+  },
+  {
+    "id": "comedy-night",
+    "title": "Comedy Night",
+    "tag": "Showcase",
+    "category": "Entertainment",
+    "description": "Enjoy a live stand-up comedy performance and an evening of humour.",
+    "image": "edition27/events/comedy-night.webp",
+    "registrationUrl": ""
+  },
+  {
+    "id": "leaders-talk",
+    "title": "Leader’s Talk",
+    "tag": "Talks",
+    "category": "Talk",
+    "description": "Learn from accomplished leaders sharing practical insights on leadership and innovation.",
+    "image": "edition27/events/leaders-talk.webp",
+    "registrationUrl": ""
+  },
+  {
+    "id": "bike-exhibition",
+    "title": "Bike Exhibition",
+    "tag": "Showcase",
+    "category": "Showcase",
+    "description": "Explore impressive motorcycles, designs and biking culture.",
+    "image": "edition27/events/bike-exhibition.webp",
+    "registrationUrl": ""
+  },
+  {
+    "id": "light-dance-show",
+    "title": "Light Dance Show",
+    "tag": "Showcase",
+    "category": "Entertainment",
+    "description": "Experience energetic dance performances, music and dazzling lights.",
+    "image": "edition27/events/light-dance-show.webp",
+    "registrationUrl": ""
+  },
+  {
+    "id": "bike-stunt-show",
+    "title": "Bike Stunt Show",
+    "tag": "Showcase",
+    "category": "Entertainment",
+    "description": "Watch a performance featuring skilled riders and exciting motorcycle stunts.",
+    "image": "edition27/events/bike-stunt-show.webp",
+    "registrationUrl": ""
+  }
 ];
 
 /** sponsors/sponsor-01.webp … sponsor-31.webp */

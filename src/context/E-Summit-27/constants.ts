@@ -33,8 +33,8 @@ export const EVENT_START_DATE = "2027-01-23";
 export const EVENT_END_DATE = "2027-01-24";
 export const VENUE = "IIT Ropar";
 
-// TODO: replace with the real registration route / form URL.
-export const REGISTER_URL = `${BASE}/register`;
+// Optional official summit registration URL; otherwise direct visitors to event registration.
+export const REGISTER_URL = process.env.NEXT_PUBLIC_ESUMMIT27_REGISTER_URL || `${BASE}/events`;
 
 export const INSTITUTE_EN = "INDIAN INSTITUTE OF TECHNOLOGY, ROPAR";
 export const INSTITUTE_HI = "भारतीय प्रौद्योगिकी संस्थान, रोपड़";
@@ -44,11 +44,9 @@ export type NavLink = { label: string; href: string };
 export const NAV_LINKS: NavLink[] = [
   { label: "Home", href: `${BASE}` },
   { label: "Events", href: `${BASE}/events` },
-  { label: "Merchandise", href: `${BASE}/merchandise` },
   { label: "Team", href: `${BASE}/team` },
   { label: "Sponsorship", href: `${BASE}/sponsorship` },
   { label: "Accommodation", href: `${BASE}/accommodation` },
-  { label: "CA", href: `${BASE}/ca` },
   { label: "Contact", href: `${BASE}#contact` },
 ];
 
@@ -69,13 +67,13 @@ export type Coordinator = {
 export const COORDINATORS: Coordinator[] = [
   {
     name: "Chaitanya Kalme", phoneDisplay: "9098862300", phoneTel: "+919098862300",
-    image: "https://res.cloudinary.com/doxe1rjaj/image/upload/v1762323022/Chaitanya_-_Chaitanya_Kalme_abw78x.jpg",
+    image: asset("edition27/team/chaitanya-kalme.webp"),
     linkedin: "https://www.linkedin.com/in/chaitanya-kalme-1a610a346",
     email: "2023csb1112@iitrpr.ac.in",
   },
   {
     name: "Akash Muhal", phoneDisplay: "70231 01516", phoneTel: "+917023101516",
-    image: "https://res.cloudinary.com/doxe1rjaj/image/upload/v1762323041/IMG-20250925-WA0026_-_Akash_Muhal_auu5pf.jpg",
+    image: asset("edition27/team/akash-muhal.webp"),
     linkedin: "https://www.linkedin.com/in/akash-muhal-6aa074329?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app",
     email: "2024mcb1286@iitrpr.ac.in",
   },
