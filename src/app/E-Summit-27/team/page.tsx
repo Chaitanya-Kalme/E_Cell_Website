@@ -4,7 +4,6 @@ import TeamHero from "@/components/E-Summit-27/team/TeamHero";
 import OcCard from "@/components/E-Summit-27/team/OcCard";
 import MemberCard from "@/components/E-Summit-27/team/MemberCard";
 import DepartmentGrid from "@/components/E-Summit-27/team/DepartmentGrid";
-import JoinBand from "@/components/E-Summit-27/team/JoinBand";
 import Reveal from "@/components/E-Summit-27/Reveal";
 import { coreTeamMembers, headMembers, coordinatorMembers } from "@/context/E-Summit-27/TeamData";
 import { groupHeads } from "@/context/E-Summit-27/teamGroups";
@@ -28,9 +27,8 @@ export default function TeamPage() {
         className="e27-section px-4 py-20 sm:px-6 lg:px-8 lg:py-24"
         style={{ containIntrinsicSize: "auto 1000px" }}
       >
-        <div className="mx-auto max-w-5xl">
+        <div className="mx-auto max-w-6xl">
           <Reveal className="text-center">
-            <p className="e27-label mb-4">Organising Committee</p>
             <h2 id="e27t-oc-title" className="e27-heading text-4xl sm:text-5xl">
               Overall <span className="text-white">Coordinators</span>
             </h2>
@@ -71,8 +69,6 @@ export default function TeamPage() {
           </div>
         </section>
       )}
-
-      <JoinBand />
     </main>
   );
 }

@@ -1,7 +1,7 @@
 import { Mail, Phone } from "lucide-react";
 import { FaLinkedinIn } from "react-icons/fa";
 import Reveal from "../Reveal";
-import { CONTACT_EMAIL, COORDINATORS } from "@/context/E-Summit-27/constants";
+import { CONTACT_EMAILS, COORDINATORS } from "@/context/E-Summit-27/constants";
 import { headMembers } from "@/context/E-Summit-27/TeamData";
 
 // The Sponsorship Heads from the team data (currently two).
@@ -17,15 +17,8 @@ export default function BecomeSponsor() {
     >
       <Reveal>
         <div className="e27-card relative mx-auto max-w-6xl overflow-hidden px-6 py-12 sm:px-10 lg:px-14 lg:py-16">
-          {/* static glow */}
-          <div
-            className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_70%_at_100%_0%,rgba(197,55,248,0.22),transparent_70%)]"
-            aria-hidden="true"
-          />
-
           <div className="relative grid gap-12 lg:grid-cols-[1.1fr_1fr]">
             <div>
-              <p className="e27-label mb-4">Become a sponsor</p>
               <h2
                 id="e27s-cta-title"
                 className="font-[family-name:var(--e27-font-heading)] text-4xl leading-tight text-white sm:text-5xl"
@@ -35,12 +28,18 @@ export default function BecomeSponsor() {
               <p className="mt-4 max-w-md text-base leading-7 text-[var(--e27-muted)]">
                 Tell us what your brand wants to achieve and we&apos;ll shape a package around it.
               </p>
-              <a
-                href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent("E-Summit'27 Sponsorship")}`}
-                className="e27-btn e27-btn-primary mt-8"
-              >
-                <Mail size={16} aria-hidden="true" /> {CONTACT_EMAIL}
-              </a>
+              <div className="mt-8 flex flex-col items-start gap-3">
+                {CONTACT_EMAILS.map((email, index) => (
+                  <a
+                    key={email}
+                    href={`mailto:${email}?subject=${encodeURIComponent("E-Summit'27 Sponsorship")}`}
+                    className={`e27-btn max-w-full text-left ${index === 0 ? "e27-btn-primary" : "e27-btn-ghost"}`}
+                  >
+                    <Mail size={16} className="shrink-0" aria-hidden="true" />
+                    <span className="break-all">{email}</span>
+                  </a>
+                ))}
+              </div>
             </div>
 
             <div className="space-y-8">
@@ -52,7 +51,7 @@ export default function BecomeSponsor() {
                   {SPONSOR_HEADS.map((m) => (
                     <li
                       key={m.email || m.name}
-                      className="flex items-center justify-between gap-4 rounded-2xl border border-[var(--e27-line)] bg-[#050008]/60 px-4 py-3"
+                      className="flex items-center justify-between gap-4 e27-glass e27-glass-inset rounded-2xl px-4 py-3"
                     >
                       <div className="min-w-0">
                         <p className="truncate font-semibold text-white">{m.name}</p>
@@ -95,7 +94,7 @@ export default function BecomeSponsor() {
                       <a
                         href={`tel:${c.phoneTel}`}
                         aria-label={`Call ${c.name}, ${c.phoneDisplay}`}
-                        className="flex items-center gap-3 rounded-2xl border border-[var(--e27-line)] bg-[#050008]/60 px-4 py-3 transition-transform hover:-translate-y-0.5"
+                        className="flex items-center gap-3 e27-glass e27-glass-inset rounded-2xl px-4 py-3 transition-transform hover:-translate-y-0.5"
                       >
                         <Phone size={16} className="shrink-0 text-[var(--e27-bright)]" aria-hidden="true" />
                         <span className="min-w-0">

@@ -11,7 +11,7 @@ function TierCard({ tier }: { tier: SponsorTier }) {
   const featured = !!tier.featured;
   return (
     <article
-      className={`relative flex h-full flex-col p-7 sm:p-8 ${featured ? "e27s-featured" : "e27-card e27-tilt-card"}`}
+      className={`relative flex h-full flex-col p-7 sm:p-8 ${featured ? "e27-card e27s-featured" : "e27-card e27-tilt-card"}`}
     >
       {featured && <span className="e27s-ribbon">Most visibility</span>}
 
@@ -58,7 +58,6 @@ export default function Tiers() {
     >
       <div className="mx-auto max-w-7xl">
         <Reveal className="text-center">
-          <p className="e27-label mb-4">Partnership tiers</p>
           <h2 id="e27s-tiers-title" className="e27-heading text-3xl sm:text-5xl">
             Choose your <span className="text-white">flame</span>
           </h2>

@@ -1,15 +1,19 @@
+"use client";
+
+import { useEffect, useRef } from "react";
+import { observeMotionActivity } from "../motionActivity";
 import { asset } from "@/context/E-Summit-27/constants";
 
 export default function TeamHero() {
+  const ref = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    return observeMotionActivity(el, (active) => { el.dataset.motionPaused = String(!active); });
+  }, []);
   return (
-    <section aria-labelledby="e27t-hero-title" className="e27t-hero px-4 pb-20 pt-28 sm:px-6 sm:pb-28 lg:px-8">
+    <section ref={ref} aria-labelledby="e27t-hero-title" className="e27t-hero px-4 pb-20 pt-28 sm:px-6 sm:pb-28 lg:px-8">
       {/* static CSS composition — no canvas */}
-      <div className="e27t-hero-glow" aria-hidden="true" />
-      <div
-        className="e27t-hero-floor"
-        style={{ backgroundImage: `url(${asset("grid-floor.webp")})` }}
-        aria-hidden="true"
-      />
       <img
         src={asset("flame-logo.webp")}
         alt=""
@@ -21,7 +25,6 @@ export default function TeamHero() {
       />
 
       <div className="mx-auto flex min-h-[62vh] max-w-4xl flex-col items-center justify-center text-center">
-        <p className="e27-label e27-rise">Meet the team behind E-Summit&apos;27</p>
 
         <h1
           id="e27t-hero-title"
